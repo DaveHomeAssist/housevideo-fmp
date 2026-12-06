@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Catwalk PTZ | FMP Video Operations</title><meta name="description" content="Operating Camera 4 at FMP: the BirdDog P240 catwalk PTZ, pre-show checks, presets, show operation and current FMP-8 status and symptom C recovery."><meta name="theme-color" content="#f4f6f8"><meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://fmp.housevideo.app/fmp/ptz/"><meta property="og:type" content="website"><meta property="og:site_name" content="FMP Video Operations"><meta property="og:title" content="Catwalk PTZ | FMP Video Operations"><meta property="og:description" content="Operate Camera 4, the FMP catwalk PTZ, from the SuperJoy at the video position."><meta property="og:url" content="https://fmp.housevideo.app/fmp/ptz/"><meta property="og:image" content="https://fmp.housevideo.app/fmp/fmp-social-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Catwalk PTZ | FMP Video Operations"><meta name="twitter:description" content="Operate Camera 4, the FMP catwalk PTZ, from the SuperJoy at the video position."><meta name="twitter:image" content="https://fmp.housevideo.app/fmp/fmp-social-card.png">
+<script src="../theme.js?v=34276e275d44d438"></script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4eee2'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%239a4525' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%239a4525'/%3E%3C/svg%3E" type="image/svg+xml"><link rel="stylesheet" href="../house/house.css?v=f429823db69552ae"><link rel="stylesheet" href="../ref.css?v=06116202f4e53515"><script src="../ref.js?v=2dbb9a82f204bb51" type="module"></script></head>
+<body>
+<a class="skip" href="#main">Skip to catwalk PTZ</a>
+<header class="top"><nav aria-label="Breadcrumb"><a href="/fmp/">FMP Video Operations</a><span>/</span><span aria-current="page">Catwalk PTZ</span></nav><a class="equipment-directory" href="/fmp/#models">3D Gear Models</a><button id="theme" data-theme-toggle type="button" aria-pressed="false">Dark mode</button></header>
+<main id="main" tabindex="-1">
+<header class="mast"><div><p class="eyebrow">Freedom Mortgage Pavilion · Camera 4</p><h1>Catwalk PTZ<span>.</span></h1><p class="intro">The BirdDog P240 on the catwalk is Camera 4. Run it from the SuperJoy at the video position. This page is for operating the shot; camera engineering stays with the video office.</p></div><div class="record"><strong>OPERATING REFERENCE</strong><span>Operator copy revised September 20, 2026</span><span>Camera engineering stays with video</span><b>FMP-8 Investigating · A/B open</b></div></header>
+<p class="lede"><a class="action" href="https://fmp.housevideo.app/camera-sim/" rel="noopener noreferrer">Camera Simulator →</a> Practise framing and presets in an approximate FMP scene. This training tool does not control the installed camera.</p>
+<nav class="tabs" aria-label="Catwalk PTZ sections"><a href="#rules" aria-current="page">01 <span>Rules</span></a><a href="#doors">02 <span>Before doors</span></a><a href="#show">03 <span>Show</span></a><a href="#fmp-8">04 <span>FMP-8 status</span></a><a href="#focus">05 <span>Focus</span></a><a href="#troubleshoot">06 <span>Troubleshoot</span></a></nav>
+
+<section id="rules" class="panel" aria-labelledby="rules-title"><div class="section-head"><div><p class="eyebrow">01 / Rules</p><h2 id="rules-title">Two controllers, two camera families.</h2></div><a class="action" href="../camera/catwalk/">Open catwalk check-in →</a></div>
+<p class="lede">Before doors, confirm which CAM button selects the house PTZ, which preset is the safe wide, and what Camera 4 is expected to cover. Once the show starts, operate the camera and leave picture engineering to the video office.</p>
+<div class="split"><div class="stack">
+<article class="sheet caution"><span class="label warn">Who does what</span><p>The SuperJoy drives Camera 4. The video office handles camera engineering.</p><p>Operate framing, pan, tilt, zoom, focus and approved presets. Do not change video format, exposure, white balance, gain, color, network settings or camera-control configuration unless the Head of Video specifically asks you to.</p><p>If the picture looks wrong, call video. Do not try to engineer around it from the camera menus.</p></article>
+<article class="sheet"><div class="sheet-head"><h3>What you're operating</h3><span class="stamp">Reconciled September 20, 2026</span></div><div class="table-scroll"><table><caption class="sr-only">Camera 4 operating position</caption><thead><tr><th scope="col">Item</th><th scope="col">What matters on the call</th></tr></thead><tbody>
+<tr><td>Camera</td><td>BirdDog P240 on the catwalk</td></tr>
+<tr><td>Controller</td><td>PTZOptics SuperJoy at the video position</td></tr>
+<tr><td>Switcher</td><td>Camera 4 / input 4, labeled <code>4 PTZ</code></td></tr>
+<tr><td>Picture</td><td>Watch <code>4 PTZ</code> on the multiview</td></tr>
+<tr><td>Comms</td><td>Clear-Com at the video position</td></tr>
+<tr><td>CAM button</td><td>Still needs to be labeled on the controller</td></tr>
+<tr><td>Safe wide</td><td>Confirm the preset before doors; do not assume yesterday's preset is still safe</td></tr>
+</tbody></table></div></article>
+</div><div class="stack">
+<article class="sheet stop"><span class="label bad">Don't do this during the show</span><ul>
+<li>Do not overwrite or build presets unless the Head of Video tells you to.</li>
+<li>Do not open the camera's OSD while Camera 4 is on program.</li>
+<li>Do not change camera engineering, network settings, control protocol or CAM ID.</li>
+<li>Do not factory reset the camera or controller.</li>
+<li>Do not use the SuperJoy HDMI output as your program monitor. Watch <code>4 PTZ</code> on the multiview.</li>
+<li>Do not go to the catwalk head during the show unless the Head of Video releases you to it.</li>
+</ul></article>
+<article class="sheet"><h3>Still needs checking</h3><ul>
+<li>Label the SuperJoy CAM button that selects the house P240.</li>
+<li>Document the safe-wide preset and the presets actually used for shows.</li>
+<li>Finish tracing the Camera 4 video path.</li>
+
+</ul><p>The first two are operator-facing. The video-path and control investigation belong to the video office.</p></article>
+</div></div>
+</section>
+
+<section id="doors" class="panel" aria-labelledby="doors-title"><div class="section-head"><div><p class="eyebrow">02 / Before doors</p><h2 id="doors-title">Select, prove, set.</h2></div><a class="action" href="https://docs.ptzoptics.com/docs/controllers/superjoy/" target="_blank" rel="noopener noreferrer">SuperJoy manual ↗</a></div>
+<div class="trio">
+<article class="sheet"><span class="label">01 · Check in</span><h3>Know the assignment</h3><ul class="checks">
+<li>Camera 4 is the house P240 on switcher input 4.</li>
+<li>Confirm which SuperJoy CAM button selects it.</li>
+<li>Confirm the safe-wide preset and the shots the director expects from Camera 4.</li>
+<li>Confirm any restricted angles or movement limits.</li>
+<li>FMP-8 remains Investigating. Symptom C has a verified recovery; symptoms A and B remain open. Keep the preshow and show restrictions in place.</li>
+<li>If the tour adds PTZ cameras, make sure you know which controller buttons belong to the house camera before the show.</li>
+</ul></article>
+<article class="sheet"><span class="label">02 · Select</span><h3>Select Camera 4</h3><ol class="steps">
+<li>Power up the SuperJoy and confirm the controller is responsive.</li>
+<li>Select the CAM button assigned to the house P240. If the wrong camera moves, stop and call video.</li>
+<li>Confirm <code>4 PTZ</code> has picture on the multiview.</li>
+<li>With Camera 4 off program, make a small pan, tilt and zoom move to prove control.</li>
+<li>Do not press HOME as a substitute for the safe-wide preset. HOME is a camera function; the FMP safe wide is a show preset.</li>
+</ol></article>
+<article class="sheet"><span class="label">03 · Prove</span><h3>Prove the moves you need</h3><ul class="checks">
+<li>Pan left and right. It should start and stop cleanly.</li>
+<li>Tilt up and down. Same.</li>
+<li>Zoom in and out and check focus at the useful show distances.</li>
+<li>Recall the verified safe-wide preset while Camera 4 is off program.</li>
+<li>Recall the presets you expect to use and make sure they land where expected.</li>
+<li>With video approval and Camera 4 off program, check a slow diagonal. If it collapses to one axis, keep the camera off the bad move and report open FMP-8 symptom A.</li>
+</ul></article>
+</div>
+<div class="split"><div class="stack">
+<article class="sheet"><span class="label">04 · Speeds</span><ol class="steps">
+<li>Use conservative pan, tilt and zoom speeds. Camera 4 is not a whip-pan camera.</li>
+<li>Keep pan and tilt speeds reasonably close. A large mismatch can make a diagonal look like a single-axis move.</li>
+<li>Set preset speed so recalls arrive cleanly. Test every change off program.</li>
+<li>If a speed change does not behave the way you expect, stop changing settings and call video.</li>
+</ol></article>
+<article class="sheet"><span class="label">05 · Presets</span><ol class="steps">
+<li>Recall the verified safe-wide preset first and confirm it lands correctly on the multiview.</li>
+<li>Recall each preset the show needs while Camera 4 is off program.</li>
+<li>If a preset lands wrong, do not keep calling it on air. Park the camera somewhere usable and tell video.</li>
+<li>Only SET or overwrite a preset when the Head of Video has released that preset number.</li>
+<li>If focus was changed manually, return the camera to the agreed focus mode before handing the shot back.</li>
+</ol><p class="see"><a href="#focus">Candidate preset list</a></p></article>
+</div><div class="stack">
+<article class="sheet"><span class="label">06 · Camera engineering</span><h3>Leave the picture setup with video</h3><p>The SuperJoy exposes camera controls that an operator does not normally need during the show.</p><ul>
+<li><strong>You operate:</strong> framing, pan, tilt, zoom, focus and approved presets.</li>
+<li><strong>Video handles:</strong> exposure, white balance, gain, color, video format and camera/control configuration.</li>
+<li>If the image looks dark, bright, off-color or otherwise wrong, call video and describe what you see.</li>
+<li>Do not start changing engineering controls because the picture looks different from Cameras 1–3.</li>
+</ul></article>
+<article class="sheet"><span class="label">07 · Handoff</span><h3>Say what the camera is doing</h3><p>Keep the report simple: camera number, symptom, and whether you still have a usable shot.</p><p><em>“Camera 4, joystick stopped. Presets still work and I have the wide.”</em></p><p><em>“Camera 4, picture is up but it looks dark compared with the other cameras.”</em></p></article>
+</div></div>
+</section>
+
+<section id="show" class="panel" aria-labelledby="show-title"><div class="section-head"><div><p class="eyebrow">03 / Show</p><h2 id="show-title">Park wide. Move off program.</h2></div><a class="action" href="../camera/catwalk/">Open catwalk check-out →</a></div>
+<p class="lede">Have a usable wide ready before doors. Use only presets verified for this show; the standing restriction is presets only and no live pan/tilt moves while FMP-8 symptoms A and B remain open.</p>
+<div class="split"><div class="stack">
+<article class="sheet"><h3>Show operation</h3><ol class="steps">
+<li>Start from the verified safe wide.</li>
+<li>Use presets for normal show coverage and reposition while Camera 4 is off program.</li>
+<li>Do not make live pan/tilt moves under the standing restriction. A change requires a specific Head of Video decision for the show; report any A/B behavior immediately.</li>
+<li>Keep the OSD closed while the camera is on program.</li>
+<li>Watch <code>4 PTZ</code> on the multiview.</li>
+<li>If control drops and the safe-wide preset was verified that day, recall it off program. If it was not verified, keep Camera 4 off air and establish a usable frame manually if control still works.</li>
+</ol></article>
+</div><div class="stack">
+<article class="sheet good"><span class="label good">End of night</span><ol class="steps">
+<li>Wait for the Head of Video to release the position.</li>
+<li>Park on the verified safe-wide preset if one was established for the show.</li>
+<li>Do not change engineering or controller configuration on the way out.</li>
+<li>Return the beltpack and headset.</li>
+<li>Report anything that behaved differently: what happened, roughly when, and whether the problem repeated.</li>
+</ol></article>
+</div></div>
+</section>
+
+<section id="fmp-8" class="panel" aria-labelledby="fmp-8-title"><div class="section-head"><div><p class="eyebrow">04 / FMP-8 · Investigating</p><h2 id="fmp-8-title">Symptom C closed; A and B open.</h2></div></div>
+<p class="lede">FMP-8 is Investigating / Degraded. Symptom C is closed by the long-press CAM 1 menu-exit procedure, verified in 50 of 50 trials. Symptoms A and B remain open. Keep Camera 4 off unsafe moves and report observations to video.</p>
+<article class="sheet good"><h3>Symptom C · verified menu exit</h3><p>If movement continues after centering the stick while the camera menu is open, call the moving camera on comms and keep it off program. <strong>Long-press CAM 1</strong> on the SuperJoy G1 to step back a menu level or close the menu; a short press selects a camera and is not the recovery. Confirm the screen shows plain direction text and that the head answers the stick. FMP-8 records 50 of 50 successful trials. A and B remain open.</p></article>
+<div class="split"><div class="stack">
+<article class="sheet caution"><span class="label warn">Symptom A · reported September 11</span><h3>A diagonal becomes pure pan or pure tilt</h3><div class="table-scroll"><table><caption class="sr-only">Symptom A test order</caption><thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">What it separates</th></tr></thead><tbody>
+<tr><td>1</td><td>Level PAN SPEED against TILT SPEED, then drive a diagonal</td><td>Axis speed mismatch</td></tr>
+<tr><td>2</td><td>Drive a diagonal from the head's own web interface, with the Head of Video present</td><td>Camera from controller</td></tr>
+<tr><td>3</td><td>Check the BASIC MODE state</td><td>One state disables the joystick</td></tr>
+<tr><td>4</td><td>Confirm the control protocol is VISCA over IP on the head's documented port</td><td>Protocol mismatch</td></tr>
+<tr><td>5</td><td>Compare firmware at both ends</td><td>Version gap</td></tr>
+<tr><td>6</td><td>Check whether it follows preset recall or only joystick drive</td><td>Recall path from drive path</td></tr>
+</tbody></table></div><p class="note">Step 1 changes maximum velocity only. No SuperJoy response curve, acceleration, exponent or deadband setting has been identified, so it is not a curve adjustment and not a fix for symptom B.</p></article>
+<article class="sheet"><h3>If A or B appears</h3><p>If symptom A or B appears, keep Camera 4 off the bad move, return to a verified preset or parked frame, and call video. Do not change protocol, network, firmware or switcher settings during the show.</p></article>
+</div><div class="stack">
+<article class="sheet caution"><span class="label warn">Symptom B · reported September 17</span><h3>A held pan accelerates after several seconds</h3><p>Do not read this as “the maximum pan speed is too high.” The behavior could live in the joystick response, the speed command sent, the head's zoom-adaptive pan and tilt speed, or the head's own motor acceleration. Separate them before adjusting anything.</p><div class="table-scroll"><table><caption class="sr-only">Symptom B test order</caption><thead><tr><th scope="col">#</th><th scope="col">Test</th><th scope="col">What it separates</th></tr></thead><tbody>
+<tr><td>1</td><td>Hold the joystick at about 20 percent for 10 seconds without moving it</td><td>Speed rising with the stick still is time-based ramping. Run this first</td></tr>
+<tr><td>2</td><td>Repeat wide, then at maximum optical zoom</td><td>Whether it depends on zoom</td></tr>
+<tr><td>3</td><td>Repeat with Tele Convert on, at about 40×</td><td>Whether the crop changes the response</td></tr>
+<tr><td>4</td><td>Reduce PAN SPEED substantially and repeat</td><td>Curve or ceiling; expect only the ceiling to move</td></tr>
+<tr><td>5</td><td>Drive the same move from the head's web interface</td><td>Camera from controller</td></tr>
+<tr><td>6</td><td>Compare the current control method against VISCA over IP</td><td>Controller or protocol</td></tr>
+</tbody></table></div></article>
+<article class="sheet good"><span class="label good">What good looks like</span><p>A small joystick move stays slow, more stick gives more speed, and a held stick does not continue accelerating on its own. That is the desired behavior, not an acceptance claim for the current venue unit; report any deviation.</p></article>
+</div></div>
+</section>
+
+<section id="focus" class="panel" aria-labelledby="focus-title"><div class="section-head"><div><p class="eyebrow">05 / Focus and presets</p><h2 id="focus-title">Zoom tight, focus, compose wider.</h2></div></div>
+<div class="split"><div class="stack">
+<article class="sheet"><h3>Focus workflow</h3><p>Set critical focus at maximum practical zoom on a high-contrast target, eyes or face where possible. Pull back to the intended composition, then recheck at long telephoto.</p><div class="split">
+<div><span class="label good">Do</span><ul><li>Punch in to set focus, then compose out. Never judge critical focus from a wide frame.</li><li>Prefer manual focus for fixed positions where the shot is predictable.</li><li>Use a slightly wider frame when it does the job, rather than sitting at maximum zoom.</li></ul></div>
+<div><span class="label bad">Watch for</span><ul><li>Continuous autofocus during concert IMAG.</li><li>Haze, strobes and LED backgrounds, which make autofocus hunt.</li><li>Backlight, darkness, mic stands and performers crossing frame.</li></ul></div>
+</div><p class="note">If focus is questionable, punch in and establish it. Do not guess from the wide. If the picture itself looks wrong rather than soft, call video instead of changing camera engineering.</p></article>
+</div><div class="stack">
+<article class="sheet caution"><span class="label warn">Candidate presets · proposed September 17, not yet verified as a show library</span><div class="table-scroll"><table><caption class="sr-only">Proposed Camera 4 presets</caption><thead><tr><th scope="col">#</th><th scope="col">Preset</th><th scope="col">State</th></tr></thead><tbody>
+<tr><td>1</td><td>Bass full</td><td>Not built</td></tr>
+<tr><td>2</td><td>Bass medium</td><td>Not built</td></tr>
+<tr><td>3</td><td>Bass tight</td><td>Not built</td></tr>
+<tr><td>4</td><td>Lead</td><td>Not built</td></tr>
+<tr><td>5</td><td>Guitar</td><td>Not built</td></tr>
+<tr><td>6</td><td>Drummer</td><td>Not built</td></tr>
+<tr><td>7</td><td>Stage safety</td><td>Not built</td></tr>
+</tbody></table></div><p class="note">Preset numbers and assignments stay a Head of Video decision. Verify any preset you plan to use before doors for framing, focus and movement path.</p></article>
+</div></div>
+</section>
+
+<section id="troubleshoot" class="panel" aria-labelledby="troubleshoot-title"><div class="section-head"><div><p class="eyebrow">06 / Troubleshoot</p><h2 id="troubleshoot-title">Check in this order.</h2></div><a class="action" href="../build/#troubleshoot">Cameras 1–3 →</a></div>
+<article class="sheet"><div class="table-scroll"><table><caption class="sr-only">Camera 4 operator troubleshooting</caption><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th><th scope="col">Tell video</th></tr></thead><tbody>
+<tr><td>No picture on <code>4 PTZ</code></td><td>Keep Camera 4 off program. Do not start changing camera or switcher settings.</td><td>“Camera 4, no picture on the multiview.”</td></tr>
+<tr><td>Picture, no joystick control</td><td>Confirm the correct house CAM button is selected. If still dead, stop there.</td><td>Whether presets still recall.</td></tr>
+<tr><td>Open FMP-8 symptom A or B appears</td><td>Stop the bad move and use a verified preset or parked frame.</td><td>Report it as an <a href="#fmp-8">FMP-8 observation</a> and describe exactly what the move did.</td></tr>
+<tr><td>Preset lands wrong</td><td>Do not use that preset on air and do not overwrite it without approval.</td><td>Preset number and where it landed.</td></tr>
+<tr><td>Menu appears on picture</td><td>Get Camera 4 off program and clear the OSD.</td><td>What opened the menu, if known.</td></tr>
+<tr><td>Picture looks dark, bright or off-color</td><td>Keep operating the shot. Do not change exposure or white balance.</td><td>Describe the mismatch to the video office.</td></tr>
+<tr><td>Wrong camera moves</td><td>Stop moving it immediately.</td><td>Which CAM button was selected and which camera responded.</td></tr>
+</tbody></table></div></article>
+<div class="split"><article class="sheet"><h3>Video office follow-up</h3><ul class="checks">
+<li class="done">Camera model confirmed: BirdDog P240.</li>
+<li>Label the SuperJoy CAM button for the house head.</li>
+<li>Document the approved show presets and safe wide.</li>
+<li>Trace input 4 and document the physical video path.</li>
+<li>Record head power and mount details.</li>
+
+<li>Confirm the controller state used for normal shows.</li>
+<li>Record whether the P240 tally light is wired and follows program.</li>
+</ul></article>
+<article class="sheet"><h3>Manufacturer documents</h3><div class="link-list"><a href="https://docs.ptzoptics.com/docs/controllers/superjoy/" target="_blank" rel="noopener noreferrer">PTZOptics SuperJoy G1 user manual <span aria-hidden="true">↗</span></a><a href="https://birddog.tv/wp-content/uploads/2022/11/BirdDog_P240_User-Guide_230307.pdf" target="_blank" rel="noopener noreferrer">BirdDog P240 user guide (PDF) <span aria-hidden="true">↗</span></a><a href="https://birddog.tv/p240-techspecs/" target="_blank" rel="noopener noreferrer">BirdDog P240 tech specs <span aria-hidden="true">↗</span></a></div></article></div>
+</section>
+</main>
+<footer><span>FMP Video Operations · Catwalk PTZ</span><span>Operator reference · camera engineering stays with video</span><a href="/fmp/#learn">Back to Learn</a></footer>
+</body></html>

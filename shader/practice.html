@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Camera Shading Practice | FMP Video Operations</title>
+  <meta name="description" content="A deterministic, offline camera-shading practice console: two simulated cameras, a multiviewer, waveform, RGB parade, vectorscope and histogram, scored exercises with coaching, and instructor demonstrations.">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://fmp.housevideo.app/shader/practice.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Camera Shading Practice | FMP Video Operations">
+  <meta property="og:description" content="Practice matching two simulated cameras with waveform, parade, vectorscope and histogram feedback, coaching and replayable demonstrations.">
+  <meta property="og:url" content="https://fmp.housevideo.app/shader/practice.html">
+  <meta property="og:image" content="https://fmp.housevideo.app/fmp/fmp-social-card.png">
+  <meta property="og:image:alt" content="Camera shading practice controls with simulated camera pictures and scopes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Camera Shading Practice | FMP Video Operations">
+  <meta name="twitter:description" content="A deterministic offline camera-shading practice simulation.">
+  <meta name="twitter:image" content="https://fmp.housevideo.app/fmp/fmp-social-card.png">
+  <meta name="twitter:image:alt" content="Camera shading practice controls with simulated camera pictures and scopes">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; connect-src 'none'; worker-src 'self'; frame-src 'none'; media-src 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2304080c'/%3E%3Cpath d='M6 22h4l3-9 3 6 3-4 3 7h4' fill='none' stroke='%23b8e6b4' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="practice.css">
+  <script src="practice-theme.js"></script>
+</head>
+<body data-layout="desktop" data-view="shade">
+  <a class="sbd-skip-link" href="#practiceWorkspace">Skip to the practice console</a>
+  <noscript>
+    <div class="noscript">
+      <p><strong>SIMULATION FOR PRACTICE.</strong> Camera Shading Practice needs JavaScript to generate its practice pictures, scopes and scores. Nothing here reads or controls real equipment.</p>
+      <p><a href="index.html">Camera control &amp; shading reference</a> · <a href="/fmp/">FMP Video Operations</a></p>
+    </div>
+  </noscript>
+  <div class="console" id="console">
+    <header class="topbar">
+      <nav class="sbd-site-return" aria-label="Site navigation">
+        <a class="crumb" href="/fmp/" aria-label="FMP Video Operations"><span class="long">FMP Video Operations</span><span class="short" aria-hidden="true">FMP</span></a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <a href="index.html" aria-label="Return to Camera control and shading reference" class="crumb"><span class="long">Camera control &amp; shading</span><span class="short" aria-hidden="true">Shading ref</span></a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <span class="crumb crumb-current" aria-current="page">Practice</span>
+      </nav>
+      <h1 class="show-title">CAMERA SHADING PRACTICE</h1>
+      <div class="top-actions">
+        <button type="button" class="btn" id="shareButton" aria-haspopup="dialog" aria-controls="shareDialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0-4 4m4-4 4 4M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="btn-label">SHARE &amp; FILES</span>
+        </button>
+        <button type="button" class="btn" id="themeButton" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="btn-label" id="themeLabel">SHOW DARK</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="statusbar" aria-label="Exercise status and simulated signal alerts">
+      <p class="sim-flag" id="simFlag"><span class="sim-dot" aria-hidden="true"></span>SIMULATION FOR PRACTICE</p>
+      <p class="status-exercise"><span class="pill" id="exerciseStatus" data-level="IDLE">IDLE</span><span class="status-name" id="exerciseName">MATCH TWO CAMERAS</span><span class="status-next" id="statusNext"></span></p>
+      <p class="status-demo" id="statusDemo" hidden><span class="pill" data-level="RUN">DEMO</span><span id="statusDemoText"></span></p>
+      <ul class="status-alerts" id="statusAlerts" aria-label="Simulated signal alerts"></ul>
+    </section>
+
+    <main class="workspace" id="practiceWorkspace" tabindex="-1" aria-label="Practice console">
+      <div class="col-side" id="sideColumn">
+        <div class="side-tabs" role="tablist" aria-label="Console panels" id="sideTabs">
+          <button type="button" role="tab" class="tab" id="tab-control" data-side-tab="control" aria-controls="controlPanel" aria-selected="false" tabindex="-1">CONTROL</button>
+          <button type="button" role="tab" class="tab" id="tab-exercise" data-side-tab="exercise" aria-controls="panel-exercise" aria-selected="true">EXERCISE</button>
+          <button type="button" role="tab" class="tab" id="tab-score" data-side-tab="score" aria-controls="panel-score" aria-selected="false" tabindex="-1">SCORE</button>
+          <button type="button" role="tab" class="tab" id="tab-demo" data-side-tab="demo" aria-controls="panel-demo" aria-selected="false" tabindex="-1">DEMO</button>
+        </div>
+
+        <section class="panel side-panel" id="panel-exercise" role="tabpanel" aria-labelledby="tab-exercise" data-side-panel="exercise">
+          <div class="panel-scroll">
+            <h2 class="panel-heading" id="exerciseHeading">CHOOSE AN EXERCISE</h2>
+            <div class="next-step" id="nextStep" hidden>
+              <button type="button" class="next-step-action" id="nextStepButton"></button>
+              <a class="next-step-action" id="nextStepLink" href="/camera-sim/" hidden></a>
+              <button type="button" class="next-step-dismiss" id="nextStepDismiss" aria-label="Dismiss this suggestion" title="Dismiss for two weeks">×</button>
+              <p class="next-step-why" id="nextStepWhy"></p>
+            </div>
+            <ol class="exercise-list" id="exerciseList" aria-labelledby="exerciseHeading"></ol>
+
+            <section class="block" aria-labelledby="objectiveHeading">
+              <h3 class="block-heading" id="objectiveHeading">OBJECTIVE AND PASS RULE</h3>
+              <p class="objective-text" id="objectiveText"></p>
+              <p class="pass-rule" id="passRule"></p>
+              <ul class="objective-list" id="objectiveList" aria-label="Live progress by objective"></ul>
+              <p class="hint">Progress shows how close each objective is without giving the answer: CRIT far, WARN close, OK inside its window.</p>
+            </section>
+
+            <section class="block" aria-labelledby="workflowHeading">
+              <h3 class="block-heading" id="workflowHeading">WORKFLOW</h3>
+              <ol class="workflow" id="workflowList"></ol>
+            </section>
+
+            <section class="block" aria-labelledby="alertHeading">
+              <h3 class="block-heading" id="alertHeading">SIMULATED SIGNAL ALERTS</h3>
+              <ul class="alert-list" id="alertList"></ul>
+            </section>
+
+            <section class="block" aria-labelledby="seedHeading">
+              <h3 class="block-heading" id="seedHeading">SEED AND REPLAY</h3>
+              <label class="field-label" for="seedInput">Reproducible seed</label>
+              <div class="field-row">
+                <input type="text" id="seedInput" maxlength="80" autocomplete="off" spellcheck="false">
+                <button type="button" class="btn" id="applySeedButton">APPLY SEED</button>
+              </div>
+              <button type="button" class="btn btn-wide" id="replayButton">REPLAY EXERCISE FROM ITS START</button>
+              <p class="mono-note" id="stateIdentity">shader.camera-practice.v1</p>
+            </section>
+
+            <section class="block" aria-labelledby="faultHeading">
+              <h3 class="block-heading" id="faultHeading">TROUBLESHOOTING INJECTION</h3>
+              <p class="hint">Adds a named fault to Camera B. Each fault is listed and can be reverted without losing other work.</p>
+              <label class="field-label" for="injectionSelect">Fault</label>
+              <div class="field-row">
+                <select id="injectionSelect"></select>
+                <button type="button" class="btn" id="injectButton">INJECT ON CAMERA B</button>
+              </div>
+              <ul class="fault-list" id="faultList" aria-label="Injected faults"></ul>
+              <button type="button" class="btn btn-wide" id="revertFaultButton">REVERT LAST FAULT</button>
+            </section>
+
+            <nav class="block panel-links" aria-label="Related references">
+              <a class="link-row" href="index.html">Camera control &amp; shading reference</a>
+              <a class="link-row" href="/fmp/">FMP Video Operations</a>
+              <a class="link-row" href="/camera-sim/">Camera Simulator · Camera 4 framing</a>
+              <a class="link-row" id="simContinue" href="/camera-sim/" hidden></a>
+            </nav>
+            <section class="block training-prefs" aria-labelledby="suggestionsHeading">
+              <h3 class="block-heading" id="suggestionsHeading">SUGGESTIONS</h3>
+              <label class="field-label" for="suggestionsSelect">Suggest next steps</label>
+              <div class="field-row">
+                <select id="suggestionsSelect">
+                  <option value="on">On</option>
+                  <option value="quiet">Quiet: highlights only</option>
+                  <option value="off">Off: remember nothing</option>
+                </select>
+                <button type="button" class="btn" id="forgetTrainingButton">FORGET HISTORY</button>
+              </div>
+              <p class="hint">This device remembers which exercises you tried and passed here and in the Camera Simulator, to mark the next one. Nothing leaves this device, and your practice session is kept either way.</p>
+            </section>
+            <p class="disclaimer">Generated pictures and scopes only. Nothing here reads or controls real equipment.</p>
+            <p class="mono-note" id="offlineStatus" role="status">Preparing offline use.</p>
+          </div>
+        </section>
+
+        <section class="panel side-panel" id="panel-score" role="tabpanel" aria-labelledby="tab-score" data-side-panel="score" hidden>
+          <div class="panel-scroll">
+            <h2 class="panel-heading" id="scoreHeading" tabindex="-1">DEBRIEF</h2>
+            <div id="scoreEmpty">
+              <p class="empty-state">No attempt scored yet. Adjust the target camera, then press <strong>SCORE ATTEMPT</strong>. The debrief compares each check with the one before it.</p>
+            </div>
+            <div id="scoreContent" hidden>
+              <div class="score-plate">
+                <p class="readout-xl" id="scoreNumber">0</p>
+                <div class="score-copy">
+                  <p><span class="pill" id="scoreBand" data-level="IDLE">IDLE</span></p>
+                  <p class="score-status" id="scoreStatusText"></p>
+                  <p class="mono-note" id="scoreDelta"></p>
+                </div>
+              </div>
+              <section class="block next-correction" aria-labelledby="nextHeading">
+                <h3 class="block-heading" id="nextHeading">NEXT CORRECTION</h3>
+                <p id="nextCorrection" aria-live="polite"></p>
+              </section>
+              <section class="block" aria-labelledby="objectiveTableHeading">
+                <h3 class="block-heading" id="objectiveTableHeading">OBJECTIVES AT THIS CHECK</h3>
+                <div class="table-wrap">
+                  <table class="objective-table">
+                    <thead><tr><th scope="col">Objective</th><th scope="col">Before</th><th scope="col">Now</th><th scope="col">Status</th></tr></thead>
+                    <tbody id="objectiveTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="block" aria-labelledby="changesHeading">
+                <h3 class="block-heading" id="changesHeading">WHAT CHANGED</h3>
+                <ul class="change-list" id="changeList"></ul>
+                <p class="hint" id="interactionNote" hidden>These changes interact: together they moved the score differently than each did alone.</p>
+              </section>
+              <section class="block" aria-labelledby="coachHeading">
+                <h3 class="block-heading" id="coachHeading">COACH NOTES</h3>
+                <ul class="coach-list" id="coachList"></ul>
+              </section>
+              <section class="block" aria-labelledby="historyHeading">
+                <h3 class="block-heading" id="historyHeading">CHECKS THIS ATTEMPT</h3>
+                <ol class="check-history" id="checkHistory"></ol>
+              </section>
+            </div>
+            <p class="disclaimer">Scores compare generated practice signals. They are not measurements.</p>
+          </div>
+        </section>
+
+        <section class="panel side-panel" id="panel-demo" role="tabpanel" aria-labelledby="tab-demo" data-side-panel="demo" hidden>
+          <div class="panel-scroll">
+            <h2 class="panel-heading" id="demoHeading" tabindex="-1">DEMONSTRATION</h2>
+            <p class="hint">Step through saved states to show how a control changes the picture and scopes. Every value is generated on this page from its state.</p>
+            <div id="demoIdle">
+              <label class="field-label" for="demoControlSelect">Guided sweep of one control</label>
+              <div class="field-row">
+                <select id="demoControlSelect"></select>
+                <button type="button" class="btn" id="startDemoButton">START SWEEP</button>
+              </div>
+              <button type="button" class="btn btn-wide" id="captureFirstButton">START A SEQUENCE FROM THE CURRENT STATE</button>
+            </div>
+            <div id="demoActive" hidden>
+              <p class="demo-title" id="demoTitle"></p>
+              <p class="mono-note" id="demoPosition"></p>
+              <div class="field-row">
+                <button type="button" class="btn" id="demoPrevButton">PREVIOUS STEP</button>
+                <button type="button" class="btn" id="demoNextButton">NEXT STEP</button>
+              </div>
+              <ol class="demo-steps" id="demoStepList" aria-label="Demonstration steps"></ol>
+              <section class="block" aria-labelledby="demoStepLabel">
+                <h3 class="block-heading" id="demoStepLabel"></h3>
+                <p class="pre-line" id="demoStepNote"></p>
+                <p class="pill-row" id="demoModified" hidden><span class="pill" data-level="WARN">WARN</span> Controls changed since this step was saved.</p>
+              </section>
+              <p class="field-label" id="demoCompareLabel">Before picture</p>
+              <div class="segmented segmented-wide" role="group" aria-labelledby="demoCompareLabel">
+                <button type="button" class="seg" data-demo-compare="first" aria-pressed="true">FIRST STEP</button>
+                <button type="button" class="seg" data-demo-compare="previous" aria-pressed="false">PREVIOUS STEP</button>
+              </div>
+              <details class="instructor">
+                <summary>Instructor tools</summary>
+                <label class="field-label" for="demoLabelInput">Step label</label>
+                <input type="text" id="demoLabelInput" maxlength="60" autocomplete="off">
+                <label class="field-label" for="demoNoteInput">Step note</label>
+                <textarea id="demoNoteInput" maxlength="280" rows="3"></textarea>
+                <div class="field-row">
+                  <button type="button" class="btn" id="demoCaptureButton">CAPTURE NEW STEP</button>
+                  <button type="button" class="btn" id="demoUpdateButton">UPDATE THIS STEP</button>
+                </div>
+                <button type="button" class="btn btn-wide" id="demoRemoveButton">REMOVE THIS STEP</button>
+              </details>
+              <div class="field-row">
+                <button type="button" class="btn" id="demoLinkButton">COPY DEMO LINK</button>
+                <button type="button" class="btn" id="demoExportButton">EXPORT DEMO JSON</button>
+              </div>
+              <button type="button" class="btn btn-wide" id="exitDemoButton">EXIT DEMONSTRATION</button>
+            </div>
+            <p class="disclaimer">Demonstrations replay generated practice states. Nothing here reads or controls real equipment.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-center">
+        <section class="panel monitor-panel" id="monitorPanel" aria-labelledby="monitorHeading">
+          <div class="panel-bar">
+            <h2 class="panel-label" id="monitorHeading">MULTIVIEWER</h2>
+            <div class="segmented" role="group" aria-label="Comparison view" id="compareGroup">
+              <button type="button" class="seg" data-compare="side" aria-pressed="true">SIDE BY SIDE</button>
+              <button type="button" class="seg" data-compare="wipe" aria-pressed="false">WIPE</button>
+              <button type="button" class="seg" data-compare="reference" aria-pressed="false"><span class="long">REFERENCE ONLY</span><span class="short" aria-hidden="true">REF</span></button>
+              <button type="button" class="seg" data-compare="target" aria-pressed="false"><span class="long">TARGET ONLY</span><span class="short" aria-hidden="true">TGT</span></button>
+            </div>
+            <div class="bar-actions">
+              <button type="button" class="btn" id="blinkButton" aria-pressed="false">BLINK A/B</button>
+              <button type="button" class="btn" id="freezeButton" aria-pressed="false">FREEZE REF</button>
+            </div>
+          </div>
+          <div class="monitor-wall" id="monitorWall" data-compare="side" data-arrangement="row">
+            <figure class="monitor" id="monitorLeft" data-role="reference">
+              <div class="monitor-screen">
+                <canvas id="cameraCanvasA" role="img" aria-label="Generated simulated picture for Camera A">Generated simulated Camera A picture.</canvas>
+                <div class="monitor-tags">
+                  <span class="tag tag-role" id="roleTagA">REF · CAM A</span>
+                  <span class="tag tag-tally" id="tallyTagA" data-tally="pgm">PGM</span>
+                  <span class="tag tag-control" id="controlTagA" hidden>CONTROL</span>
+                  <span class="tag tag-alert" id="alertTagA" hidden></span>
+                </div>
+                <button type="button" class="monitor-select" id="monitorSelectA" aria-label="Control Camera A"></button>
+              </div>
+              <figcaption class="monitor-readout" id="readoutA"></figcaption>
+            </figure>
+            <figure class="monitor" id="monitorRight" data-role="target">
+              <div class="monitor-screen">
+                <canvas id="cameraCanvasB" role="img" aria-label="Generated simulated picture for Camera B">Generated simulated Camera B picture.</canvas>
+                <div class="monitor-tags">
+                  <span class="tag tag-role" id="roleTagB">TGT · CAM B</span>
+                  <span class="tag tag-tally" id="tallyTagB" data-tally="pvw">PVW</span>
+                  <span class="tag tag-control" id="controlTagB" hidden>CONTROL</span>
+                  <span class="tag tag-alert" id="alertTagB" hidden></span>
+                </div>
+                <button type="button" class="monitor-select" id="monitorSelectB" aria-label="Control Camera B"></button>
+              </div>
+              <figcaption class="monitor-readout" id="readoutB"></figcaption>
+            </figure>
+            <figure class="monitor monitor-wipe" id="monitorWipe" hidden>
+              <div class="monitor-screen">
+                <canvas id="wipeCanvas" role="img" aria-label="Wipe comparison of the reference and target pictures">Wipe comparison.</canvas>
+                <div class="monitor-tags">
+                  <span class="tag tag-role" id="wipeTagLeft">REF · CAM A</span>
+                  <span class="tag tag-role tag-end" id="wipeTagRight">TGT · CAM B</span>
+                </div>
+              </div>
+              <figcaption class="wipe-control">
+                <label class="field-label" for="wipeInput">Wipe position</label>
+                <input type="range" id="wipeInput" min="5" max="95" step="1" value="50">
+              </figcaption>
+            </figure>
+          </div>
+          <p class="panel-foot"><span class="foot-disclaimer">Nothing here reads or controls real equipment.</span> <span id="compareCaption"></span></p>
+        </section>
+
+        <section class="panel scope-panel" id="scopePanel" aria-labelledby="scopeHeading">
+          <div class="panel-bar">
+            <h2 class="panel-label" id="scopeHeading">SCOPES</h2>
+            <div class="scope-tabs" role="tablist" aria-label="Scope type" id="scopeTabs">
+              <button type="button" role="tab" class="tab" id="scopeTab-waveform" data-scope="waveform" aria-controls="scopeFigure-waveform" aria-selected="true">WAVEFORM</button>
+              <button type="button" role="tab" class="tab" id="scopeTab-parade" data-scope="parade" aria-controls="scopeFigure-parade" aria-selected="false" tabindex="-1">RGB PARADE</button>
+              <button type="button" role="tab" class="tab" id="scopeTab-vectorscope" data-scope="vectorscope" aria-controls="scopeFigure-vectorscope" aria-selected="false" tabindex="-1">VECTOR</button>
+              <button type="button" role="tab" class="tab" id="scopeTab-histogram" data-scope="histogram" aria-controls="scopeFigure-histogram" aria-selected="false" tabindex="-1">HISTOGRAM</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Scope layout">
+              <button type="button" class="seg" data-layout="single" aria-pressed="true">SINGLE</button>
+              <button type="button" class="seg" data-layout="quad" aria-pressed="false">QUAD</button>
+            </div>
+          </div>
+          <div class="scope-grid" id="scopeGrid" data-layout="single" data-arrangement="grid">
+            <figure class="scope" id="scopeFigure-waveform" data-scope="waveform" role="tabpanel" aria-labelledby="scopeTab-waveform">
+              <figcaption class="scope-title"><span>WAVEFORM · LUMA</span><button type="button" class="scope-focus" data-focus-scope="waveform">FOCUS</button></figcaption>
+              <div class="scope-glass"><canvas id="scopeCanvas-waveform" role="img" aria-label="Simulated waveform">Simulated waveform.</canvas></div>
+              <p class="scope-caption"><span class="legend" id="legend-waveform"></span><span class="scope-disclaimer">Generated practice signal · not a measurement</span></p>
+            </figure>
+            <figure class="scope" id="scopeFigure-parade" data-scope="parade" role="tabpanel" aria-labelledby="scopeTab-parade" hidden>
+              <figcaption class="scope-title"><span>RGB PARADE</span><button type="button" class="scope-focus" data-focus-scope="parade">FOCUS</button></figcaption>
+              <div class="scope-glass"><canvas id="scopeCanvas-parade" role="img" aria-label="Simulated RGB parade">Simulated RGB parade.</canvas></div>
+              <p class="scope-caption"><span class="legend" id="legend-parade"></span><span class="scope-disclaimer">Generated practice signal · not a measurement</span></p>
+            </figure>
+            <figure class="scope" id="scopeFigure-vectorscope" data-scope="vectorscope" role="tabpanel" aria-labelledby="scopeTab-vectorscope" hidden>
+              <figcaption class="scope-title"><span>VECTORSCOPE</span><button type="button" class="scope-focus" data-focus-scope="vectorscope">FOCUS</button></figcaption>
+              <div class="scope-glass"><canvas id="scopeCanvas-vectorscope" role="img" aria-label="Simulated vectorscope">Simulated vectorscope.</canvas></div>
+              <p class="scope-caption"><span class="legend" id="legend-vectorscope"></span><span class="scope-disclaimer">Generated practice signal · not a measurement</span></p>
+            </figure>
+            <figure class="scope" id="scopeFigure-histogram" data-scope="histogram" role="tabpanel" aria-labelledby="scopeTab-histogram" hidden>
+              <figcaption class="scope-title"><span>HISTOGRAM · LUMA</span><button type="button" class="scope-focus" data-focus-scope="histogram">FOCUS</button></figcaption>
+              <div class="scope-glass"><canvas id="scopeCanvas-histogram" role="img" aria-label="Simulated histogram">Simulated histogram.</canvas></div>
+              <p class="scope-caption"><span class="legend" id="legend-histogram"></span><span class="scope-disclaimer">Generated practice signal · not a measurement</span></p>
+            </figure>
+          </div>
+          <section class="control-notes" id="controlNotes" aria-labelledby="controlNotesTitle">
+            <p class="notes-title"><span id="controlNotesTitle">IRIS</span> <span class="notes-summary" id="controlNotesSummary"></span></p>
+            <p class="cause-effect" id="causeEffect" aria-live="polite"></p>
+            <details class="notes-more">
+              <summary>How this simulation models it</summary>
+              <p id="controlNotesSimulation"></p>
+              <p id="controlNotesCaveat"></p>
+              <p class="mono-note" id="controlNotesKeys"></p>
+            </details>
+          </section>
+        </section>
+      </div>
+
+      <aside class="panel control-panel" id="controlPanel" aria-labelledby="controlHeading" data-side-panel="control">
+        <div class="control-head">
+          <h2 class="panel-label" id="controlHeading">CAMERA CONTROL</h2>
+          <p class="control-target" id="controlTarget"></p>
+        </div>
+        <div class="camera-select" role="group" aria-label="Camera under control">
+          <button type="button" class="cam-btn" data-camera-switch="camera-a" aria-pressed="false"><span class="tally-dot" id="camDotA" aria-hidden="true"></span><span class="cam-name">CAM A</span> <span class="cam-role" id="camRoleA">REF · LOCKED</span><span class="sr-only" id="camTallyA">, on simulated program</span></button>
+          <button type="button" class="cam-btn" data-camera-switch="camera-b" aria-pressed="true"><span class="tally-dot" id="camDotB" aria-hidden="true"></span><span class="cam-name">CAM B</span> <span class="cam-role" id="camRoleB">TGT · ADJUST</span><span class="sr-only" id="camTallyB">, on simulated preview</span></button>
+        </div>
+        <div class="control-tools">
+          <button type="button" class="btn btn-tool" id="undoButton" aria-keyshortcuts="Control+Z Meta+Z" title="Undo the last camera change (Ctrl+Z or ⌘Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tool-text">UNDO</span></button>
+          <button type="button" class="btn btn-tool" id="redoButton" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" title="Redo (Ctrl+Shift+Z or ⌘⇧Z)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 7 5 5-5 5M20 12H9a5 5 0 0 0 0 10h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tool-text">REDO</span></button>
+          <button type="button" class="btn" id="resetCameraButton">RESET CAM</button>
+          <div class="segmented" role="group" aria-label="Step size for plus, minus and arrow keys">
+            <button type="button" class="seg" data-step-size="fine" aria-pressed="true">FINE</button>
+            <button type="button" class="seg" data-step-size="coarse" aria-pressed="false">COARSE</button>
+          </div>
+        </div>
+        <div class="lock-notice" id="lockNotice" role="status" hidden>
+          <p class="lock-title"><span class="pill" data-level="IDLE">LOCKED</span> <span id="lockTitle">CAM A · REFERENCE ON SIM PGM</span></p>
+          <p class="hint" id="lockText">The exercise scores Camera B against this picture, so the reference stays fixed and its settings stay hidden. Match it by picture and scopes.</p>
+          <button type="button" class="btn btn-wide" id="lockTargetButton">CONTROL CAM B</button>
+        </div>
+        <div class="control-list" id="controlList"></div>
+        <section class="kit-links" id="kitLinks" aria-labelledby="kitHeading">
+          <h3 class="kit-title" id="kitHeading">ON THE KIT · <span id="kitControl">IRIS</span></h3>
+          <a class="link-row kit-row" id="kitPanelLink" href="/fmp/models/ccu4.html#part=ccu4.ch1.joystick"><span class="kit-where">SHADER PANEL</span> <span class="kit-what" id="kitPanelText">Joystick, lean for iris</span> <span class="kit-kind" id="kitPanelKind">PHYSICAL</span></a>
+          <a class="link-row kit-row" id="kitCameraLink" href="/fmp/rig/?equipment=rig&amp;part=iris-mode"><span class="kit-where">CAMERA</span> <span class="kit-what" id="kitCameraText">Iris A/M switch · must be on A</span></a>
+          <p class="kit-note" id="kitCameraNone" hidden>No matching control on the camera body.</p>
+        </section>
+        <div class="score-strip">
+          <button type="button" class="btn btn-primary" id="scoreButton">SCORE ATTEMPT</button>
+          <div class="score-summary">
+            <p id="scoreSummary" aria-live="polite">Not scored yet.</p>
+            <button type="button" class="link-btn" id="openDebriefButton">OPEN DEBRIEF</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <nav class="view-rail" id="viewRail" aria-label="Practice views">
+      <button type="button" class="rail-btn" data-view="shade" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>SHADE</button>
+      <button type="button" class="rail-btn" data-view="scopes" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M4 16l4-7 4 5 4-9 4 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>SCOPES</button>
+      <button type="button" class="rail-btn" data-view="exercise" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>EXERCISE</button>
+      <button type="button" class="rail-btn" data-view="score" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>SCORE</button>
+      <button type="button" class="rail-btn" data-view="demo" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l6-7-6-7Zm8 0v14l6-7-6-7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>DEMO</button>
+    </nav>
+  </div>
+
+  <dialog class="share-dialog" id="shareDialog" aria-labelledby="shareHeading">
+    <div class="dialog-body">
+      <h2 class="panel-heading" id="shareHeading">REPLAY OR SHARE THIS EXACT STATE</h2>
+      <p class="hint">The link carries generated practice settings only: exercise, seed, both simulated cameras, view, scored checks and any demonstration. It never carries equipment data.</p>
+      <label class="field-label" for="shareLinkField">Full-state link</label>
+      <textarea id="shareLinkField" rows="4" readonly spellcheck="false"></textarea>
+      <div class="field-row">
+        <button type="button" class="btn" id="copyLinkButton">COPY FULL-STATE LINK</button>
+        <button type="button" class="btn" id="copyShortLinkButton">COPY EXERCISE LINK</button>
+      </div>
+      <p class="hint">An exercise link reopens the same exercise, seed and view from its start.</p>
+      <p class="share-status" id="shareStatus" role="status"></p>
+      <h3 class="block-heading">FILES</h3>
+      <div class="field-row">
+        <button type="button" class="btn" id="exportButton">EXPORT JSON</button>
+        <button type="button" class="btn" id="importButton">IMPORT JSON</button>
+      </div>
+      <p class="hint">Imports accept Shader practice files and older Throwline practice exports.</p>
+      <p class="import-error" id="importError" role="alert" hidden></p>
+      <button type="button" class="btn btn-wide" id="closeShareButton">CLOSE</button>
+    </div>
+  </dialog>
+  <input type="file" id="fileInput" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+  <script src="shading-practice-state.js"></script>
+  <script src="practice-render.js"></script>
+  <script src="fmp-training.js"></script>
+  <script src="practice-app.js"></script>
+</body>
+</html>

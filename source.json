@@ -1,0 +1,10 @@
+{
+  "schema": "system-by-dave.domain-site.v1",
+  "site": "housevideo-fmp",
+  "domain": "fmp.housevideo.app",
+  "sourceRepository": "DaveHomeAssist/system-by-dave",
+  "sourceCommit": "42cdea4e1f97792eb19ec89851aa9747cfabad12",
+  "cutover": true,
+  "files": 139,
+  "artifactSha256": "5f5f8aeba7b78cba78f9eabcf9822f3043b1f673beb8704562c502a859dca6c1"
+}
